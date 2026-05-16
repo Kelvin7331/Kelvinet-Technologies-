@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Insights | Kelvinet Technologies</title>
+  <meta name="description" content="Expert IT insights, tech tips, and industry news from the Kelvinet Technologies team. Stay ahead with practical guides on networking, web development, cybersecurity and more.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvinettech.com/blog.html">
+  <meta property="og:title" content="Blog & Insights | Kelvinet Technologies">
+  <meta property="og:description" content="Expert IT tips, tech guides, and industry news from the Kelvinet Technologies team.">
+  <meta property="og:image" content="https://kelvinettech.com/assets/og-image.jpg">
+  <link rel="canonical" href="https://kelvinettech.com/blog.html">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+  <header class="main-header" id="header">
+    <div class="container header-wrapper">
+      <div class="logo">
+        <a href="index.html">
+          <img src="img/logo.jpg" alt="Kelvinet Technologies Logo" class="logo-img">
+          <h1>Kelvinet<span class="logo-suffix"> Technologies</span></h1>
+        </a>
+      </div>
+      <button class="toggle-btn" id="toggleBtn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="index.html#services"><i class="fas fa-cogs"></i> Services</a></li>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+          <li><a href="blog.html" class="nav-active"><i class="fas fa-newspaper"></i> Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="blog-hero">
+      <div class="blog-hero-bg"></div>
+      <div class="container">
+        <div class="blog-hero-inner">
+          <span class="blog-label">Knowledge Hub</span>
+          <h1>IT Insights & <span class="bh-highlight">Expert Guides</span></h1>
+          <p>Practical tech knowledge from our team of IT specialists — covering networking, cybersecurity, web development, and digital strategy to help your business stay ahead.</p>
+          <div class="blog-search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="blogSearch" placeholder="Search articles by topic, keyword..." aria-label="Search blog posts">
+            <button id="searchClearBtn" aria-label="Clear search" style="display:none"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED POST ===== -->
+    <section class="blog-featured">
+      <div class="container">
+        <div class="featured-card" data-category="security" data-tags="security,cctv,business">
+          <div class="featured-img">
+            <img src="img/security.png" alt="How to Secure Your Business Network in 2025" loading="lazy">
+            <span class="featured-badge"><i class="fas fa-star"></i> Featured</span>
+          </div>
+          <div class="featured-content">
+            <div class="post-meta-top">
+              <span class="post-cat cat-security"><i class="fas fa-shield-alt"></i> Cybersecurity</span>
+              <span class="post-read-time"><i class="fas fa-clock"></i> 8 min read</span>
+            </div>
+            <h2 class="featured-title">How to Secure Your Business Network in 2025: A Complete Guide for Kenyan SMEs</h2>
+            <p class="featured-excerpt">Cyber threats targeting small and medium enterprises in Kenya have grown by 67% in the past year. This comprehensive guide walks you through the exact steps to audit, harden, and monitor your business network — without needing a full-time IT department.</p>
+            <div class="post-meta-bottom">
+              <div class="post-author">
+                <img src="img/team1.png" alt="Kelvin Mwichwiri" class="author-avatar">
+                <div>
+                  <span class="author-name">Kelvin Mwichwiri</span>
+                  <span class="post-date">April 10, 2026</span>
+                </div>
+              </div>
+              <a href="blog-post.html?slug=secure-business-network-2026" class="btn btn-primary blog-read-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORY FILTER ===== -->
+    <section class="blog-main">
+      <div class="container">
+        <div class="blog-layout">
+
+          <!-- Posts Column -->
+          <div class="blog-posts-col">
+            <div class="blog-filter-bar">
+              <button class="blog-filter active" data-filter="all">All Topics</button>
+              <button class="blog-filter" data-filter="networking">Networking</button>
+              <button class="blog-filter" data-filter="security">Security</button>
+              <button class="blog-filter" data-filter="webdev">Web Dev</button>
+              <button class="blog-filter" data-filter="marketing">Marketing</button>
+              <button class="blog-filter" data-filter="tips">IT Tips</button>
+            </div>
+
+            <div class="blog-results-info" id="resultsInfo">Showing <strong id="resultCount">9</strong> articles</div>
+
+            <!-- Posts Grid -->
+            <div class="blog-grid" id="blogGrid">
+
+              <!-- Post 1 -->
+              <article class="blog-card" data-category="networking" data-tags="networking,mikrotik,wifi,office">
+                <a href="blog-post.html?slug=5-signs-network-upgrade" class="blog-card-img-wrap">
+                  <img src="img/networking.jpeg" alt="5 Signs Your Office Network Needs an Upgrade" loading="lazy">
+                  <span class="blog-card-cat cat-networking">Networking</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> March 28, 2026</span>
+                    <span><i class="fas fa-clock"></i> 5 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=5-signs-network-upgrade">5 Signs Your Office Network Needs an Upgrade Right Now</a></h3>
+                  <p>Slow speeds, constant dropouts, and security vulnerabilities you don't even know about. Learn the warning signs before they cost you downtime and money.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team3.png" alt="John D." class="author-avatar-sm">
+                      <span>John D.</span>
+                    </div>
+                    <a href="blog-post.html?slug=5-signs-network-upgrade" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 2 -->
+              <article class="blog-card" data-category="webdev" data-tags="webdev,seo,wordpress,small business">
+                <a href="blog-post.html?slug=website-must-haves-2026" class="blog-card-img-wrap">
+                  <img src="img/webdev.jpeg" alt="Website Must-Haves for Kenyan Businesses in 2026" loading="lazy">
+                  <span class="blog-card-cat cat-webdev">Web Dev</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> May 14, 2026</span>
+                    <span><i class="fas fa-clock"></i> 6 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=website-must-haves-2025">Website Must-Haves for Kenyan Businesses in 2026</a></h3>
+                  <p>Mobile-first design, M-Pesa integration, fast load times, and local SEO — the non-negotiables every Kenyan business website needs to compete online this year.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team2.webp" alt="Sarah M." class="author-avatar-sm">
+                      <span>Sarah M.</span>
+                    </div>
+                    <a href="blog-post.html?slug=website-must-haves-2026" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 3 -->
+              <article class="blog-card" data-category="security" data-tags="security,cctv,cameras,surveillance">
+                <a href="blog-post.html?slug=cctv-buying-guide" class="blog-card-img-wrap">
+                  <img src="img/security.png" alt="How to Choose the Right CCTV System" loading="lazy">
+                  <span class="blog-card-cat cat-security">Security</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> February 27, 2026</span>
+                    <span><i class="fas fa-clock"></i> 7 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=cctv-buying-guide">How to Choose the Right CCTV System for Your Business</a></h3>
+                  <p>IP vs analog, resolution, storage, night vision, remote access — we break down every decision so you buy the right surveillance system once, not twice.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team3.png" alt="John D." class="author-avatar-sm">
+                      <span>John D.</span>
+                    </div>
+                    <a href="blog-post.html?slug=cctv-buying-guide" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 4 -->
+              <article class="blog-card" data-category="marketing" data-tags="marketing,seo,google,kenya">
+                <a href="blog-post.html?slug=local-seo-kenya" class="blog-card-img-wrap">
+                  <img src="img/marketing.png" alt="Local SEO for Kenyan Businesses" loading="lazy">
+                  <span class="blog-card-cat cat-marketing">Marketing</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> February 12, 2026</span>
+                    <span><i class="fas fa-clock"></i> 5 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=local-seo-kenya">Local SEO: How to Get Your Kenyan Business on Google Page 1</a></h3>
+                  <p>Google Business Profile, local keywords, citations, and reviews — the exact local SEO playbook that gets Kenyan businesses found by customers searching nearby.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team6.jpg" alt="Robert T." class="author-avatar-sm">
+                      <span>Robert T.</span>
+                    </div>
+                    <a href="blog-post.html?slug=local-seo-kenya" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 5 -->
+              <article class="blog-card" data-category="tips" data-tags="tips,backup,disaster recovery,data">
+                <a href="blog-post.html?slug=backup-strategy-guide" class="blog-card-img-wrap">
+                  <img src="img/support.png" alt="The 3-2-1 Backup Strategy Every Business Needs" loading="lazy">
+                  <span class="blog-card-cat cat-tips">IT Tips</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> January 30, 2026</span>
+                    <span><i class="fas fa-clock"></i> 4 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=backup-strategy-guide">The 3-2-1 Backup Strategy Every Business Needs</a></h3>
+                  <p>Ransomware, hardware failure, accidental deletion — any of these can destroy your business data overnight. The 3-2-1 rule is the simplest protection that actually works.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team5.webp" alt="Alice W." class="author-avatar-sm">
+                      <span>Alice W.</span>
+                    </div>
+                    <a href="blog-post.html?slug=backup-strategy-guide" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 6 -->
+              <article class="blog-card" data-category="webdev" data-tags="webdev,mpesa,ecommerce,payments">
+                <a href="blog-post.html?slug=mpesa-integration-guide" class="blog-card-img-wrap">
+                  <img src="img/webdev.jpeg" alt="Integrating M-Pesa into Your Website" loading="lazy">
+                  <span class="blog-card-cat cat-webdev">Web Dev</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> April 15, 2026</span>
+                    <span><i class="fas fa-clock"></i> 9 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=mpesa-integration-guide">Integrating M-Pesa Daraja API into Your Website: A Developer's Guide</a></h3>
+                  <p>A step-by-step technical walkthrough of Safaricom's Daraja API — from sandbox setup and STK Push to going live on your production e-commerce site.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team2.webp" alt="Sarah M." class="author-avatar-sm">
+                      <span>Sarah M.</span>
+                    </div>
+                    <a href="blog-post.html?slug=mpesa-integration-guide" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 7 -->
+              <article class="blog-card" data-category="networking" data-tags="networking,mikrotik,wifi,router">
+                <a href="blog-post.html?slug=mikrotik-beginners-guide" class="blog-card-img-wrap">
+                  <img src="img/networking.jpeg" alt="MikroTik RouterOS Beginner's Guide" loading="lazy">
+                  <span class="blog-card-cat cat-networking">Networking</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> March 20, 2026</span>
+                    <span><i class="fas fa-clock"></i> 10 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=mikrotik-beginners-guide">MikroTik RouterOS: A Beginner's Setup Guide for Small Offices</a></h3>
+                  <p>MikroTik offers enterprise-grade networking at SME prices. This guide walks through initial setup, VLAN configuration, bandwidth control, and firewall basics.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team3.png" alt="John D." class="author-avatar-sm">
+                      <span>John D.</span>
+                    </div>
+                    <a href="blog-post.html?slug=mikrotik-beginners-guide" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 8 -->
+              <article class="blog-card" data-category="marketing" data-tags="marketing,branding,logo,design">
+                <a href="blog-post.html?slug=branding-mistakes-smes" class="blog-card-img-wrap">
+                  <img src="img/branding.png" alt="7 Branding Mistakes Kenyan SMEs Make" loading="lazy">
+                  <span class="blog-card-cat cat-marketing">Marketing</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> May 5, 2026</span>
+                    <span><i class="fas fa-clock"></i> 6 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=branding-mistakes-smes">7 Branding Mistakes That Are Costing Kenyan SMEs Customers</a></h3>
+                  <p>A mismatched colour palette, pixelated logos, and inconsistent social media presence are quietly undermining your credibility. Here's how to fix them on any budget.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team4.png" alt="David O." class="author-avatar-sm">
+                      <span>David O.</span>
+                    </div>
+                    <a href="blog-post.html?slug=branding-mistakes-smes" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Post 9 -->
+              <article class="blog-card" data-category="tips" data-tags="tips,windows,productivity,shortcuts">
+                <a href="blog-post.html?slug=windows-productivity-tips" class="blog-card-img-wrap">
+                  <img src="img/support.png" alt="10 Windows Productivity Tips" loading="lazy">
+                  <span class="blog-card-cat cat-tips">IT Tips</span>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span><i class="fas fa-calendar-alt"></i> April 18, 2026</span>
+                    <span><i class="fas fa-clock"></i> 4 min read</span>
+                  </div>
+                  <h3><a href="blog-post.html?slug=windows-productivity-tips">10 Windows 11 Shortcuts That Will Save Your Team 1 Hour Per Day</a></h3>
+                  <p>Most people use 10% of what Windows can do. These overlooked keyboard shortcuts, virtual desktop tricks, and system settings will transform your team's daily workflow.</p>
+                  <div class="blog-card-footer">
+                    <div class="author-mini">
+                      <img src="img/team5.webp" alt="Alice W." class="author-avatar-sm">
+                      <span>Alice W.</span>
+                    </div>
+                    <a href="blog-post.html?slug=windows-productivity-tips" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- No results placeholder -->
+              <div class="blog-no-results" id="blogNoResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <h3>No articles found</h3>
+                <p>Try a different keyword or browse all categories.</p>
+                <button class="btn btn-primary" id="resetBlogBtn">View All Articles</button>
+              </div>
+
+            </div><!-- end blog-grid -->
+
+            <!-- Pagination -->
+            <div class="blog-pagination" id="blogPagination">
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn page-next">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+
+          </div><!-- end blog-posts-col -->
+
+          <!-- ===== SIDEBAR ===== -->
+          <aside class="blog-sidebar">
+
+            <!-- About widget -->
+            <div class="sidebar-widget widget-about">
+              <img src="img/logo.jpg" alt="Kelvinet Technologies" class="widget-logo">
+              <h3>Kelvinet Technologies</h3>
+              <p>Practical IT knowledge from engineers who build, secure, and maintain real infrastructure for businesses every day.</p>
+              <a href="about.html" class="widget-link">Meet the team <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Newsletter widget -->
+            <div class="sidebar-widget widget-newsletter">
+              <div class="widget-icon"><i class="fas fa-envelope-open-text"></i></div>
+              <h3>Get Weekly IT Insights</h3>
+              <p>No spam. Just practical tips delivered every Tuesday.</p>
+              <form class="widget-newsletter-form" id="sidebarNewsletterForm">
+                <input type="email" placeholder="your@email.com" required aria-label="Email address">
+                <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                <div class="widget-success" id="sidebarSubSuccess"><i class="fas fa-check-circle"></i> You're subscribed!</div>
+              </form>
+            </div>
+
+            <!-- Categories widget -->
+            <div class="sidebar-widget">
+              <h3 class="widget-title">Browse Topics</h3>
+              <ul class="widget-categories">
+                <li><a href="#" data-sidebar-filter="all"><i class="fas fa-th"></i> All Topics <span>9</span></a></li>
+                <li><a href="#" data-sidebar-filter="networking"><i class="fas fa-network-wired"></i> Networking <span>2</span></a></li>
+                <li><a href="#" data-sidebar-filter="security"><i class="fas fa-shield-alt"></i> Security <span>2</span></a></li>
+                <li><a href="#" data-sidebar-filter="webdev"><i class="fas fa-code"></i> Web Development <span>2</span></a></li>
+                <li><a href="#" data-sidebar-filter="marketing"><i class="fas fa-bullhorn"></i> Marketing <span>2</span></a></li>
+                <li><a href="#" data-sidebar-filter="tips"><i class="fas fa-lightbulb"></i> IT Tips <span>2</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Popular posts widget -->
+            <div class="sidebar-widget">
+              <h3 class="widget-title">Most Popular</h3>
+              <ul class="widget-popular">
+                <li>
+                  <a href="blog-post.html?slug=secure-business-network-2025">
+                    <img src="img/security.png" alt="">
+                    <div>
+                      <span class="pop-title">How to Secure Your Business Network in 2026</span>
+                      <span class="pop-meta"><i class="fas fa-clock"></i> 8 min</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="blog-post.html?slug=mpesa-integration-guide">
+                    <img src="img/webdev.jpeg" alt="">
+                    <div>
+                      <span class="pop-title">Integrating M-Pesa Daraja API into Your Website</span>
+                      <span class="pop-meta"><i class="fas fa-clock"></i> 9 min</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="blog-post.html?slug=mikrotik-beginners-guide">
+                    <img src="img/networking.jpeg" alt="">
+                    <div>
+                      <span class="pop-title">MikroTik RouterOS: Beginner's Setup Guide</span>
+                      <span class="pop-meta"><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA widget -->
+            <div class="sidebar-widget widget-cta">
+              <div class="widget-cta-inner">
+                <i class="fas fa-headset"></i>
+                <h3>Need Expert IT Help?</h3>
+                <p>Our team is available 24/7 for support, consultations, and project quotes.</p>
+                <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>KELVINET TECHNOLOGIES<sup>&#174;</sup></h3>
+          <p class="slogan">"Deciphering Complexity, Creating Simplicity."</p>
+          <div class="footer-links">
+            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://x.com" class="twitter" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" class="github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Blog Topics</h4>
+          <ul>
+            <li><a href="blog.html">Networking</a></li>
+            <li><a href="blog.html">Cybersecurity</a></li>
+            <li><a href="blog.html">Web Development</a></li>
+            <li><a href="blog.html">Digital Marketing</a></li>
+            <li><a href="blog.html">IT Tips & Tricks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay in the Loop</h4>
+          <p class="newsletter-text">Get weekly IT insights, tech tips, and Kelvinet news delivered to your inbox. No spam, unsubscribe anytime.</p>
+          <form class="newsletter-form" id="footerNewsletterForm">
+            <div class="newsletter-group">
+              <input type="email" id="nlEmail" placeholder="Your email address..." required aria-label="Email">
+              <button type="submit" class="btn-newsletter"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div id="footer-nl-success" class="newsletter-success"><i class="fas fa-check-circle"></i> You're subscribed! Welcome to Kelvinet Community.</div>
+            <p class="footer-note"><i class="fas fa-lock" style="color: green;"></i> Your data is safe. Read our <a href="privacy.html">Privacy Policy</a></p>
+          </form>
+          <div class="footer-legal" style="margin-top: 1.2rem;">
+            <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Kelvinet Technologies. All rights reserved.</p>
+        <p class="small-text">Built by Kelvin ♥️. Powered by Purpose.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const toggleBtn = document.getElementById('toggleBtn');
+    const navMenu = document.getElementById('navMenu');
+    toggleBtn?.addEventListener('click', e => { e.stopPropagation(); navMenu.classList.toggle('show'); });
+    document.addEventListener('click', e => { if (!navMenu?.contains(e.target) && !toggleBtn?.contains(e.target)) navMenu?.classList.remove('show'); });
+
+    // Back to top
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btt?.classList.toggle('show', window.scrollY > 300), { passive: true });
+    btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Sticky header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+    // ── Blog search ──
+    const searchInput = document.getElementById('blogSearch');
+    const clearBtn = document.getElementById('searchClearBtn');
+    const cards = document.querySelectorAll('.blog-card');
+    const noResults = document.getElementById('blogNoResults');
+    const resultCount = document.getElementById('resultCount');
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      const activeFilter = document.querySelector('.blog-filter.active')?.dataset.filter || 'all';
+      clearBtn.style.display = query ? 'flex' : 'none';
+      let visible = 0;
+      cards.forEach(card => {
+        const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+        const excerpt = card.querySelector('p')?.textContent.toLowerCase() || '';
+        const tags = (card.dataset.tags || '').toLowerCase();
+        const cat = card.dataset.category || '';
+        const matchesSearch = !query || title.includes(query) || excerpt.includes(query) || tags.includes(query);
+        const matchesFilter = activeFilter === 'all' || cat === activeFilter;
+        const show = matchesSearch && matchesFilter;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      noResults.style.display = visible === 0 ? 'flex' : 'none';
+      resultCount.textContent = visible;
+    }
+
+    searchInput?.addEventListener('input', filterCards);
+    clearBtn?.addEventListener('click', () => { searchInput.value = ''; filterCards(); searchInput.focus(); });
+
+    // ── Category filter ──
+    document.querySelectorAll('.blog-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.blog-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCards();
+      });
+    });
+
+    // ── Sidebar category links ──
+    document.querySelectorAll('[data-sidebar-filter]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const filter = link.dataset.sidebarFilter;
+        const matchBtn = document.querySelector(`.blog-filter[data-filter="${filter}"]`);
+        if (matchBtn) { matchBtn.click(); matchBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+    });
+
+    // ── Reset ──
+    document.getElementById('resetBlogBtn')?.addEventListener('click', () => {
+      searchInput.value = '';
+      document.querySelector('.blog-filter[data-filter="all"]').click();
+    });
+
+    // ── Newsletter forms ──
+    function setupNewsletter(formId, successId) {
+      document.getElementById(formId)?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const s = document.getElementById(successId);
+        if (s) { s.style.display = 'flex'; setTimeout(() => s.style.display = 'none', 4000); }
+        this.reset();
+      });
+    }
+    setupNewsletter('sidebarNewsletterForm', 'sidebarSubSuccess');
+    setupNewsletter('footerNewsletterForm', 'footer-nl-success');
+
+    // ── Scroll reveal ──
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.blog-card').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity 0.5s ease ${(i % 3) * 0.1}s, transform 0.5s ease ${(i % 3) * 0.1}s`;
+        revealObs.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | Kelvinet Technologies</title>
+  <meta name="description" content="Read expert IT insights, tech guides, and industry news from Kelvinet Technologies.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvinettech.com/blog-post.html">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    /* Additional styles for single post page */
+    .single-post-main {
+      padding: 3rem 0 5rem;
+      background: white;
+    }
+    .single-post {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+    }
+    .post-featured-img {
+      width: 100%;
+      max-height: 400px;
+      aspect-ratio: 16/9;
+      display: block;
+      object-fit: cover;
+      animation: imgFadeIn 0.8s ease-out;
+    }
+
+    @keyframes imgFadeIn {
+      from { opacity: 0; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .post-header {
+      padding: 2rem 2rem 0 2rem;
+    }
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin: 1rem 0 1rem 0;
+      font-size: 0.85rem;
+    }
+    .post-meta .post-cat {
+      background: rgba(31,163,214,0.1);
+      color: var(--secondary);
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+    .post-meta .post-date i,
+    .post-meta .post-author i {
+      margin-right: 4px;
+      color: var(--secondary);
+    }
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .post-author img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--secondary);
+    }
+    .post-header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: 0.5rem 0 1rem;
+    }
+    .post-body {
+      padding: 0 2rem 2rem 2rem;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #1e293b;
+    }
+    .post-body strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .post-body h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 1.8rem 0 1rem;
+      color: var(--primary);
+      border-left: 4px solid var(--secondary);
+      padding-left: 0.8rem;
+    }
+    .post-body h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem;
+      color: var(--primary);
+    }
+    .post-body p {
+      margin-bottom: 1.2rem;
+    }
+    .post-body ul, .post-body ol {
+      margin: 1rem 0 1rem 1.8rem;
+    }
+    .post-body li {
+      margin-bottom: 0.5rem;
+    }
+    .post-body img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+    }
+    .post-body .highlight-box {
+      background: #f0f9ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+    }
+    .post-body .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+    .post-body .checklist li::before {
+      content: "✓ ";
+      color: var(--secondary);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+    .post-footer {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: var(--secondary);
+      color: white;
+    }
+    .share-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .share-links a {
+      color: #94a3b8;
+      font-size: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .share-links a.share-wa:hover { color: #25d366; transform: translateY(-2px); }
+    .share-links a.share-fb:hover { color: #1877f2; transform: translateY(-2px); }
+    .share-links a.share-tw:hover { color: #000; transform: translateY(-2px); }
+    .share-links a.share-li:hover { color: #0a66c2; transform: translateY(-2px); }
+    .share-links a.share-em:hover { color: var(--secondary); transform: translateY(-2px); }
+
+    .error-404 {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--gray-bg);
+      border-radius: 24px;
+    }
+    .error-404 h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .loading-spinner {
+      text-align: center;
+      padding: 4rem;
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+    @media (max-width: 768px) {
+      .post-header, .post-body, .post-footer { padding-left: 1.2rem; padding-right: 1.2rem; }
+    }
+    @media (max-width: 768px) {
+      .share-links {
+        gap: 1.2rem;
+      }
+      .share-links a {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header" id="header">
+    <div class="container header-wrapper">
+      <div class="logo">
+        <a href="index.html">
+          <img src="img/logo.jpg" alt="Kelvinet Technologies Logo" class="logo-img">
+          <h1>Kelvinet<span class="logo-suffix"> Technologies</span></h1>
+        </a>
+      </div>
+      <button class="toggle-btn" id="toggleBtn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="index.html#services"><i class="fas fa-cogs"></i> Services</a></li>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+          <li><a href="blog.html" class="nav-active"><i class="fas fa-newspaper"></i> Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="single-post-main">
+    <div class="container">
+      <article class="single-post" id="postContainer">
+        <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading article...</div>
+      </article>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>KELVINET TECHNOLOGIES<sup>&#174;</sup></h3>
+          <p class="slogan">"Deciphering Complexity, Creating Simplicity."</p>
+          <div class="footer-links">
+            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://x.com" class="twitter" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" class="github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Blog Topics</h4>
+          <ul>
+            <li><a href="blog.html">Networking</a></li>
+            <li><a href="blog.html">Cybersecurity</a></li>
+            <li><a href="blog.html">Web Development</a></li>
+            <li><a href="blog.html">Digital Marketing</a></li>
+            <li><a href="blog.html">IT Tips & Tricks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay in the Loop</h4>
+          <p class="newsletter-text">Get weekly IT insights, tech tips, and Kelvinet news delivered to your inbox. No spam, unsubscribe anytime.</p>
+          <form class="newsletter-form" id="footerNewsletterForm">
+            <div class="newsletter-group">
+              <input type="email" id="nlEmail" placeholder="Your email address..." required aria-label="Email">
+              <button type="submit" class="btn-newsletter"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div id="footer-nl-success" class="newsletter-success"><i class="fas fa-check-circle"></i> You're subscribed! Welcome to Kelvinet Community.</div>
+            <p class="footer-note"><i class="fas fa-lock" style="color: green;"></i> Your data is safe. Read our <a href="privacy.html">Privacy Policy</a></p>
+          </form>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Kelvinet Technologies. All rights reserved.</p>
+        <p class="small-text">Built by Kelvin ♥️. Powered by Purpose.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Helper functions & shared logic (header, year, back to top) ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById('toggleBtn');
+    const navMenu = document.getElementById('navMenu');
+    toggleBtn?.addEventListener('click', e => { e.stopPropagation(); navMenu.classList.toggle('show'); });
+    document.addEventListener('click', e => { if (!navMenu?.contains(e.target) && !toggleBtn?.contains(e.target)) navMenu?.classList.remove('show'); });
+
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btt?.classList.toggle('show', window.scrollY > 300), { passive: true });
+    btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+    // Newsletter subscription (footer)
+    document.getElementById('footerNewsletterForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const successDiv = document.getElementById('footer-nl-success');
+      if (successDiv) { successDiv.style.display = 'flex'; setTimeout(() => successDiv.style.display = 'none', 4000); }
+      this.reset();
+    });
+
+    // --- BLOG POSTS DATABASE (all 10 articles with content) ---
+    const postsData = [
+      {
+        slug: "secure-business-network-2026",
+        title: "How to Secure Your Business Network in 2026: A Complete Guide for Kenyan SMEs",
+        category: "Cybersecurity",
+        date: "April 10, 2026",
+        author: "Kelvin Mwichwiri",
+        authorImg: "img/team1.png",
+        image: "img/security.png",
+        content: `
+          <p>Cyber threats targeting small and medium enterprises in Kenya have grown by 67% in the past year, according to the Communications Authority of Kenya. This comprehensive guide walks you through the exact steps to audit, harden, and monitor your business network — without needing a full-time IT department.</p>
+          
+          <div class="highlight-box">
+            <strong>Why Kenyan SMEs are prime targets:</strong> Limited IT budgets, lack of dedicated security staff, and increased adoption of digital payments make SMEs attractive to attackers. Ransomware attacks on Kenyan businesses rose 112% in 2024.
+          </div>
+
+          <h2>1. Conduct a Full Network Audit</h2>
+          <p>Start by mapping every device connected to your network. Use free tools like <strong>Nmap</strong> or <strong>Angry IP Scanner</strong> to identify unknown or unauthorized devices. Document all access points, switches, routers, and servers. Pay special attention to:</p>
+          <ul>
+            <li>Old computers still running Windows 7 or XP</li>
+            <li>IoT devices (printers, CCTV cameras) with default passwords</li>
+            <li>Employee personal devices connecting to guest Wi-Fi</li>
+          </ul>
+
+          <h2>2. Strengthen Access Controls</h2>
+          <p>Implement Multi-Factor Authentication (MFA) for all administrative accounts, especially email and cloud services like Office 365 or Google Workspace. Use the principle of least privilege — each employee should only have access to what they need. Pro tip: Use a password manager like Bitwarden (free tier available) to enforce strong, unique passwords.</p>
+
+          <h2>3. Segment Your Network with VLANs</h2>
+          <p>Separate guest Wi-Fi, office computers, and critical servers (e.g., accounting or CRM) into different VLANs. This contains a breach and prevents lateral movement. If you use MikroTik routers, this can be done in under 30 minutes with our step-by-step guide.</p>
+
+          <h2>4. Enable Next-Generation Firewall Features</h2>
+          <p>Modern firewalls (MikroTik, pfSense, or even a good UTM like Sophos XG) offer Deep Packet Inspection, IPS/IDS, and application control. At minimum:</p>
+          <ul>
+            <li>Block all inbound traffic except necessary services (VPN, mail).</li>
+            <li>Enable DNS filtering to block known malicious domains.</li>
+            <li>Set up geofencing to block traffic from high-risk countries (unless you do business there).</li>
+          </ul>
+
+          <h2>5. Regular Backup & Disaster Recovery</h2>
+          <p>Follow the <strong>3-2-1 backup rule</strong> (3 copies, 2 media types, 1 offsite). For Kenyan SMEs, affordable options include:</p>
+          <ul>
+            <li>Local NAS (Synology, QNAP) for fast recovery</li>
+            <li>Cloud backup like Backblaze B2 or Wasabi (costs ~$5/TB/month)</li>
+            <li>External HDD rotated weekly (lowest cost)</li>
+          </ul>
+          <p>Test your restore process every quarter – a backup you've never restored is not a backup.</p>
+
+          <h2>6. Train Your Team – The Human Firewall</h2>
+          <p>Human error is the #1 cause of breaches. Conduct monthly security awareness training:</p>
+          <ul class="checklist">
+            <li>Phishing simulations (use free tools like Gophish)</li>
+            <li>Password hygiene (no post-it notes on monitors!)</li>
+            <li>Physical security: locking workstations when away</li>
+            <li>Reporting suspicious emails to IT</li>
+          </ul>
+
+          <h2>7. Monitor with Low-Cost Tools</h2>
+          <p>You don't need a Security Operations Center. Free tools like <strong>Wazuh</strong> (open source XDR) or <strong>Security Onion</strong> can provide intrusion detection and log analysis. For managed services, Kelvinet offers affordable monthly security monitoring packages starting at KES 5,000.</p>
+
+          <p>By following these steps, Kenyan SMEs can dramatically reduce their cyber risk. Need hands‑on help? <a href="index.html#contact">Contact Kelvinet Technologies</a> for a free network assessment.</p>
+        `
+      },
+      {
+        slug: "5-signs-network-upgrade",
+        title: "5 Signs Your Office Network Needs an Upgrade Right Now",
+        category: "Networking",
+        date: "March 28, 2026",
+        author: "John D.",
+        authorImg: "img/team3.png",
+        image: "img/networking.jpeg",
+        content: `<p>Slow speeds, constant dropouts, and security vulnerabilities you don't even know about. Learn the warning signs before they cost you downtime and money. A recent survey found that 43% of Kenyan SMEs experience at least one network-related outage per month, with average losses of KES 35,000 per incident.</p>
+
+        <div class="highlight-box">
+          <strong>Proactive vs. reactive upgrades:</strong> Upgrading before failure saves 3–5x compared to emergency replacements and lost productivity.
+        </div>
+
+        <h2>1. Video calls freeze or disconnect regularly</h2>
+        <p>If your Zoom/Teams meetings stutter even when other usage is low, your router or switch may be overloaded. Check CPU usage on your main router – if it's consistently above 70%, it's time for an upgrade. Modern routers with hardware acceleration (like MikroTik RB5009) handle multiple HD streams effortlessly.</p>
+
+        <h2>2. File transfers take forever</h2>
+        <p>Moving a 100MB file should take seconds on a Gigabit network (under 2 seconds). If it's taking minutes, you might be stuck on 100Mbps links or old Wi-Fi 4 (802.11n). Run a LAN speed test using <strong>iPerf3</strong> – anything below 800 Mbps indicates bottlenecks. Common culprits: Cat5 cabling, 10/100 switches, or outdated network cards.</p>
+
+        <h2>3. Dead zones in the office</h2>
+        <p>Wi-Fi signals that drop in certain rooms indicate poor access point placement or outdated hardware. A single router cannot cover more than 2-3 rooms in a typical concrete-walled Kenyan office. Solutions:</p>
+        <ul>
+          <li>Add a mesh system (e.g., TP-Link Deco, Ubiquiti UniFi) – <strong>best for most SMEs</strong></li>
+          <li>Install additional access points with wired backhaul</li>
+          <li>Use Powerline adapters where Ethernet cabling is impossible</li>
+        </ul>
+
+        <h2>4. Your router is over 5 years old</h2>
+        <p>Technology evolves fast. Older routers lack security patches, MU-MIMO, and modern QoS. If your router was purchased before 2020, it likely:</p>
+        <ul>
+          <li>Does not support Wi-Fi 6 (802.11ax) – which offers 40% better efficiency</li>
+          <li>Has known unpatched vulnerabilities (e.g., KRACK, FragAttacks)</li>
+          <li>Cannot handle 20+ simultaneous devices</li>
+        </ul>
+        <p>Upgrade to Wi-Fi 6 or at least Wi-Fi 5 (802.11ac) with Gigabit ports.</p>
+
+        <h2>5. You've had a security scare or breach</h2>
+        <p>If you've experienced ransomware, phishing, or any breach, your network segmentation and firewall are likely inadequate. Modern networks should have:</p>
+        <ul>
+          <li>VLANs separating guest, staff, and servers</li>
+          <li>Intrusion Prevention System (IPS) enabled</li>
+          <li>Regular firmware updates (automated if possible)</li>
+        </ul>
+        <p>After any incident, conduct a full security audit before upgrading – otherwise you'll just move the vulnerability to new hardware.</p>
+
+        <p>Don't wait for a crisis. Kelvinet Technologies can audit your network and recommend cost‑effective upgrades. We offer site surveys and provide a detailed report with exact hardware recommendations.</p>`
+      },
+      {
+        slug: "website-must-haves-2026",
+        title: "Website Must-Haves for Kenyan Businesses in 2026",
+        category: "Web Dev",
+        date: "May 14, 2026",
+        author: "Sarah M.",
+        authorImg: "img/team2.webp",
+        image: "img/webdev.jpeg",
+        content: `<p>Mobile-first design, M-Pesa integration, fast load times, and local SEO — the non-negotiables every Kenyan business website needs to compete online this year. With over 23 million internet users in Kenya (70% mobile-only), your website must cater to smartphone users first.</p>
+
+        <div class="highlight-box">
+          <strong>Did you know?</strong> 53% of Kenyan online shoppers will abandon a site that takes more than 3 seconds to load. Every extra second can cost you 20% in conversions.
+        </div>
+
+        <h2>1. Mobile-First Indexing & Responsive Design</h2>
+        <p>Google now ranks mobile versions first. Your site must be fully responsive, with:</p>
+        <ul>
+          <li>Touch-friendly buttons (at least 44x44px)</li>
+          <li>Readable fonts (16px minimum for body text)</li>
+          <li>No horizontal scrolling or pinch-to-zoom required</li>
+          <li>Simplified navigation (hamburger menu for most pages)</li>
+        </ul>
+
+        <h2>2. M-Pesa Daraja API Integration</h2>
+        <p>For e-commerce or service booking, integrating M-Pesa directly on your site increases conversion by 40% compared to "pay on delivery". Kelvinet can implement:</p>
+        <ul>
+          <li>STK Push (Lipa Na M-Pesa Online) – seamless checkout without leaving your site</li>
+          <li>C2B (Customer to Business) – for payment of bills via Paybill/Till Number</li>
+          <li>Recurring payments – for subscriptions and instalments</li>
+        </ul>
+        <p><strong>Real example:</strong> A Nairobi boutique saw online sales jump from KES 150k to KES 420k per month after adding M-Pesa checkout.</p>
+
+        <h2>3. Core Web Vitals & Performance Optimization</h2>
+        <p>Google's Core Web Vitals are ranking factors. Focus on:</p>
+        <ul>
+          <li><strong>LCP (Largest Contentful Paint):</strong> under 2.5 seconds – optimize images, use a CDN</li>
+          <li><strong>CLS (Cumulative Layout Shift):</strong> under 0.1 – reserve space for ads & images</li>
+          <li><strong>FID (First Input Delay):</strong> under 100ms – minimize JavaScript bundle size</li>
+        </ul>
+        <p>Use <strong>Lighthouse</strong> in Chrome DevTools to measure. For Kenyan hosting, we recommend servers in East Africa (e.g., AWS af-south-1, Liquid Telecom) to reduce latency.</p>
+
+        <h2>4. Local SEO Schema & Business Info</h2>
+        <p>Add structured data (JSON-LD) for:</p>
+        <ul>
+          <li>LocalBusiness – including address, phone, opening hours, price range</li>
+          <li>Product or Service – for specific offerings</li>
+          <li>Review Snippet – star ratings from customers</li>
+        </ul>
+        <p>Test your schema with <a href="https://search.google.com/test/rich-results" target="_blank">Google's Rich Results Test</a>.</p>
+
+        <h2>5. SSL & Security Badges</h2>
+        <p>Visitors trust sites with HTTPS and visible security seals. Get a free SSL certificate from Let's Encrypt (most good hosts provide it). Also:</p>
+        <ul>
+          <li>Display security badges (e.g., "Secure Checkout" with padlock icon)</li>
+          <li>Add trust seals from recognized providers (like Google Trusted Store, if applicable)</li>
+          <li>Use a Web Application Firewall (Cloudflare free tier) to block malicious bots</li>
+        </ul>
+
+        <h2>Bonus: Accessibility (WCAG 2.1)</h2>
+        <p>An accessible website helps you reach customers with disabilities and improves SEO. Minimum requirements:</p>
+        <ul>
+          <li>Alt text for all images</li>
+          <li>Proper heading hierarchy (H1, H2, H3)</li>
+          <li>Sufficient color contrast (4.5:1 for normal text)</li>
+        </ul>
+
+        <p>Kelvinet builds websites that meet all these standards. <a href="index.html#contact">Request a quote</a> today – we'll provide a free audit of your current site.</p>`
+      },
+      {
+        slug: "cctv-buying-guide",
+        title: "How to Choose the Right CCTV System for Your Business",
+        category: "Security",
+        date: "February 27, 2026",
+        author: "John D.",
+        authorImg: "img/team3.png",
+        image: "img/security.png",
+        content: `<p>IP vs analog, resolution, storage, night vision, remote access — we break down every decision so you buy the right surveillance system once, not twice. With break-ins and theft costing Kenyan SMEs millions each year, a properly designed CCTV system is a business essential.</p>
+
+        <div class="highlight-box">
+          <strong>Market insight:</strong> Prices for quality 4MP IP cameras have dropped to KES 6,000–10,000, making professional systems affordable even for small shops.
+        </div>
+
+        <h2>1. IP vs Analog Cameras</h2>
+        <p><strong>IP cameras</strong> (the standard since 2020) offer:</p>
+        <ul>
+          <li>Higher resolution (4MP to 8MP vs analog's 0.5–1MP)</li>
+          <li>PoE (Power over Ethernet) – one cable for power and data</li>
+          <li>Remote access via app without extra hardware</li>
+          <li>Advanced features: motion detection, facial recognition, line crossing</li>
+        </ul>
+        <p><strong>Analog (HD-TVI/AHD)</strong> is cheaper but limited to 2MP and requires separate power cables. Only consider if you have existing coax cabling and a tight budget.</p>
+
+        <h2>2. Resolution – What's Enough?</h2>
+        <ul>
+          <li><strong>2MP (1080p):</strong> Minimum for small shops or offices. Can identify someone you know at 5–7 meters.</li>
+          <li><strong>4MP (1440p):</strong> Best value – clear enough to read a licence plate at 10 meters.</li>
+          <li><strong>5MP – 8MP (4K):</strong> For large warehouses, parking lots, or where you need to zoom in after recording.</li>
+        </ul>
+        <p>Recommendation: 4MP for most indoor and outdoor areas; 8MP for entrances and cash registers.</p>
+
+        <h2>3. Lenses: Fixed vs Varifocal</h2>
+        <ul>
+          <li><strong>Fixed lens (e.g., 2.8mm, 3.6mm):</strong> Wide angle, covers large area. Good for open spaces.</li>
+          <li><strong>Varifocal (e.g., 2.8–12mm):</strong> Adjustable zoom. Useful for corridors or where you need both wide and narrow views.</li>
+        </ul>
+
+        <h2>4. Night Vision & IR Range</h2>
+        <p>Ensure the camera has IR LEDs rated for the distance you need:</p>
+        <ul>
+          <li>Small shop (10–15m): 20m IR is fine</li>
+          <li>Parking lot (30m+): Look for 30m or 50m with Smart IR (auto adjusts intensity to avoid overexposure)</li>
+          <li>Complete darkness: Consider cameras with starlight or color night vision sensors (more expensive but worth it).</li>
+        </ul>
+
+        <h2>5. Storage and NVR/DVR</h2>
+        <p>Calculate storage: a single 4MP camera recording 24/7 at 15fps uses ~40GB per day. For 4 cameras, that's 160GB/day → ~1.12TB per week. Use motion recording to reduce storage by 50–70%.</p>
+        <p><strong>Recommended NVR specs:</strong></p>
+        <ul>
+          <li>Channels: at least 20% more than current cameras (e.g., buy 8-channel NVR for 6 cameras)</li>
+          <li>Storage: 2TB minimum for 4 cameras with motion recording (1 month retention)</li>
+          <li>PoE ports: Built-in PoE simplifies cabling</li>
+        </ul>
+
+        <h2>6. Remote Viewing & Mobile Apps</h2>
+        <p>Look for systems that support:</p>
+        <ul>
+          <li>Free mobile apps (iOS/Android) with live view and playback</li>
+          <li>Cloud or DDNS access (no public IP needed)</li>
+          <li>Two-way audio and push notifications for motion alerts</li>
+        </ul>
+        <p>Avoid systems that require paid subscriptions for basic remote viewing – there are many good options (Hikvision, Dahua, Uniview) that include it free.</p>
+
+        <h2>7. Legal & Privacy Considerations in Kenya</h2>
+        <p>Before installing, be aware:</p>
+        <ul>
+          <li>You must display signs indicating CCTV is in use (Data Protection Act, 2019).</li>
+          <li>Don't point cameras into neighbouring properties or public areas where people have privacy expectations (e.g., bathrooms).</li>
+          <li>Retain recordings for no longer than 30 days unless required for an investigation.</li>
+          <li>Register with the Office of the Data Protection Commissioner if you store identifiable footage of more than 100 individuals.</li>
+        </ul>
+
+        <p>Need professional installation? Kelvinet Technologies offers end‑to‑end CCTV solutions – from site survey and camera placement to NVR configuration and remote access setup. Contact us for a free quote.</p>`
+      },
+      {
+        slug: "local-seo-kenya",
+        title: "Local SEO: How to Get Your Kenyan Business on Google Page 1",
+        category: "Marketing",
+        date: "February 12, 2026",
+        author: "Robert T.",
+        authorImg: "img/team6.jpg",
+        image: "img/marketing.png",
+        content: `<p>Google Business Profile, local keywords, citations, and reviews — the exact local SEO playbook that gets Kenyan businesses found by customers searching nearby. Over 80% of consumers in Nairobi use Google to find local services, and 68% visit a store within 24 hours of a local search.</p>
+
+        <div class="highlight-box">
+          <strong>The opportunity:</strong> Half of all local searches don't click on ads – they click on the map pack. Optimising for Google Maps can bring you free, targeted traffic.
+        </div>
+
+        <h2>1. Claim & Optimise Google Business Profile</h2>
+        <p>Fill out <strong>every single field</strong> – completeness improves ranking. Do this:</p>
+        <ul>
+          <li>Primary category: exact main service (e.g., "Computer repair service" not just "IT company")</li>
+          <li>Secondary categories: add related services ("Network security", "Website designer")</li>
+          <li>Add 10+ high-quality photos (storefront, team, work examples)</li>
+          <li>Post weekly updates (offers, news, events)</li>
+          <li>Enable messaging – many customers will contact you directly via Google.</li>
+        </ul>
+
+        <h2>2. Target “Near Me” & Location Keywords</h2>
+        <p>Use phrases like “IT support near Westlands” or “best website developer in Nairobi” naturally on your service pages. Create location-specific pages if you serve multiple areas (e.g., “/cctv-installation-kilimani”). Avoid keyword stuffing – write for humans first.</p>
+
+        <h2>3. Build Local Citations (NAP Consistency)</h2>
+        <p>List your business on reputable Kenyan directories:</p>
+        <ul>
+          <li><strong>Essential:</strong> Google Business Profile, Bing Places, Apple Maps Connect</li>
+          <li><strong>Kenyan-specific:</strong> Yellow Pages Kenya, Mocality, Cytonn, Nairobi Business Directory</li>
+          <li><strong>Industry:</strong> If you're a restaurant, add TripAdvisor; if lawyer, add Lawyers.co.ke</li>
+        </ul>
+        <p>Ensure NAP (Name, Address, Phone number) is <strong>identical</strong> across all citations – even "St." vs "Street" confuses Google.</p>
+
+        <h2>4. Get and Manage Reviews</h2>
+        <p>Google's algorithm heavily weights review quantity and quality. Ask happy customers to leave a review – provide a direct link (create it with <a href="https://g.page/review/yourbusiness" target="_blank">g.page/review/yourbusiness</a>). Respond to all reviews within 48 hours:</p>
+        <ul>
+          <li>Thank positive reviewers personally</li>
+          <li>For negative reviews, apologise and offer a solution – this shows professionalism and may turn the reviewer around</li>
+        </ul>
+
+        <h2>5. Create Locally Focused Content</h2>
+        <p>Blog about local events, case studies of local clients, or “best coffee shops in Nairobi for remote work” to attract nearby traffic. Examples:</p>
+        <ul>
+          <li>"How we helped ABC School in Buruburu upgrade their Wi-Fi"</li>
+          <li>"Top 5 cyber threats affecting SMEs in Mombasa"</li>
+          <li>"A guide to M-Pesa integration for businesses in Kisumu"</li>
+        </ul>
+
+        <h2>6. Optimise for Voice Search</h2>
+        <p>Many people use "Hey Google" to find nearby businesses. Optimise for conversational long-tail questions:</p>
+        <ul>
+          <li>"Where can I find a laptop repair shop near me?" → Your page should answer with address, hours, services.</li>
+          <li>Use FAQ schema to directly answer common questions.</li>
+        </ul>
+
+        <h2>7. Monitor with Free Tools</h2>
+        <ul>
+          <li><strong>Google Search Console:</strong> See which local queries bring users to your site</li>
+          <li><strong>Google My Business Insights:</strong> Track how customers find you (direct, discovery, via maps)</li>
+          <li><strong>Moz Local or BrightLocal (free trials):</strong> Check citation consistency</li>
+        </ul>
+
+        <p>Kelvinet offers a complete local SEO package, including GBP optimisation, citation building, and review management. <a href="index.html#contact">Schedule a free consultation</a> and we'll audit your current local presence.</p>`
+      },
+      {
+        slug: "backup-strategy-guide",
+        title: "The 3-2-1 Backup Strategy Every Business Needs",
+        category: "IT Tips",
+        date: "January 30, 2026",
+        author: "Alice W.",
+        authorImg: "img/team5.webp",
+        image: "img/support.png",
+        content: `<p>Ransomware, hardware failure, accidental deletion — any of these can destroy your business data overnight. The 3-2-1 rule is the simplest protection that actually works. Yet, according to a 2024 survey, 42% of Kenyan SMEs have no formal backup process, and 28% have never tested a restore.</p>
+
+        <div class="highlight-box">
+          <strong>Real cost of data loss:</strong> A typical SME loses KES 350,000 per day of downtime. Ransomware recovery can cost over KES 2 million.
+        </div>
+
+        <h2>The 3-2-1 Rule Explained</h2>
+        <ul>
+          <li><strong>3</strong> copies of your data (original + 2 backups).</li>
+          <li><strong>2</strong> different storage media (e.g., external HDD + cloud).</li>
+          <li><strong>1</strong> copy stored offsite (or in the cloud).</li>
+        </ul>
+
+        <h2>What to Backup – Inventory Critical Data</h2>
+        <p>Don't backup everything – that wastes time and money. Focus on:</p>
+        <ul>
+          <li>Financial records (accounting files, invoices, bank statements)</li>
+          <li>Customer databases and CRM</li>
+          <li>Project files, proposals, contracts</li>
+          <li>Employee and payroll data</li>
+          <li>Configurations of network devices (router, firewall, switches)</li>
+          <li>Emails (if you use on-premise Exchange or POP3)</li>
+        </ul>
+
+        <h2>Automated Backup Tools – Recommendations</h2>
+        <p><strong>For endpoints (laptops/PCs):</strong></p>
+        <ul>
+          <li><strong>Windows File History + OneDrive:</strong> Free, simple, but limited.</li>
+          <li><strong>Veeam Agent for Windows (free):</strong> Full system image backups to external drive or NAS.</li>
+          <li><strong>Acronis True Image:</strong> Paid but includes ransomware protection.</li>
+        </ul>
+        <p><strong>For servers and network:</strong></p>
+        <ul>
+          <li><strong>Synology Active Backup for Business:</strong> Excellent if you have a Synology NAS. Backs up PC, server, and even Office 365.</li>
+          <li><strong>UrBackup (open source):</strong> Free and lightweight.</li>
+          <li><strong>Cloud backups:</strong> Backblaze B2 (~$5/TB/month) or Wasabi with compatible client (e.g., Rclone).</li>
+        </ul>
+
+        <h2>Test Restores Regularly – The Golden Rule</h2>
+        <p>Once a month, restore a random file to verify integrity. A backup you’ve never tested is not a backup. Run a full disaster recovery drill every 6 months: simulate a hard drive failure and restore an entire PC from backup within 4 hours.</p>
+
+        <h2>3-2-1 for Low Budget (Under KES 10,000)</h2>
+        <ul>
+          <li>Copy 1: on a second internal drive or external HDD (KES 5,000 for 1TB).</li>
+          <li>Copy 2: free cloud – Google Drive (15GB), pCloud (10GB), or Mega (20GB) for important files only.</li>
+          <li>Automate with FreeFileSync or SyncBackFree.</li>
+        </ul>
+
+        <h2>Ransomware-Specific Protections</h2>
+        <p>Extra steps to protect against encryption:</p>
+        <ul>
+          <li>Keep one backup offline (air-gapped) – e.g., an HDD that is only connected during backup.</li>
+          <li>Use a cloud backup with versioning (so you can roll back to a pre-infection state).</li>
+          <li>Enable immutable backups – many NAS devices (Synology, QNAP) offer “write once, read many” (WORM) for a specific period.</li>
+        </ul>
+
+        <p>Kelvinet can set up automated, monitored backup solutions for your business – including on-premises NAS, offsite replication, and cloud backups. Contact us for a free backup assessment.</p>`
+      },
+      {
+        slug: "mpesa-integration-guide",
+        title: "Integrating M-Pesa Daraja API into Your Website: A Developer's Guide",
+        category: "Web Dev",
+        date: "April 15, 2026",
+        author: "Sarah M.",
+        authorImg: "img/team2.webp",
+        image: "img/webdev.jpeg",
+        content: `<p>A step-by-step technical walkthrough of Safaricom's Daraja API — from sandbox setup and STK Push to going live on your production e-commerce site. This guide assumes basic knowledge of HTTP requests and a server-side language (PHP, Node.js, Python, or similar).</p>
+
+        <div class="highlight-box">
+          <strong>Heads-up:</strong> The Daraja API is free to use, but you'll need a Safaricom shortcode (Paybill/Till) which costs KES 500–1,000 per month. Kelvinet can help you obtain one.
+        </div>
+
+        <h2>Step 1: Sign Up for Daraja API</h2>
+        <p>Go to <a href="https://developer.safaricom.co.ke" target="_blank">developer.safaricom.co.ke</a> and create an account. Register a new app to get your <strong>Consumer Key</strong> and <strong>Consumer Secret</strong>. Keep these in environment variables – never hardcode them.</p>
+
+        <h2>Step 2: Test in Sandbox</h2>
+        <p>Safaricom provides a test environment with pre-defined test credentials. Use the following test phone numbers (from official docs): 254708374149 (any amount works). Implement OAuth to obtain an access token:</p>
+        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>POST /oauth/v1/generate?grant_type=client_credentials
+Authorization: Basic (base64 of consumerKey:consumerSecret)</code></pre>
+        <p>Example response includes access_token (valid for 1 hour).</p>
+
+        <h2>Step 3: Implement STK Push (Lipa Na M-Pesa Online)</h2>
+        <p>The most common method – the customer receives a popup on their phone to enter PIN. Endpoint: <code>/mpesa/stkpush/v1/processrequest</code></p>
+        <p>Required parameters: BusinessShortCode, Password (timestamp + shortcode + passkey), Timestamp, TransactionType (CustomerPayBillOnline), Amount, PartyA (customer phone), PartyB (shortcode), PhoneNumber, CallBackURL, AccountReference, TransactionDesc.</p>
+        <p><strong>Important:</strong> The CallBackURL must be a public HTTPS endpoint (no localhost). Safaricom will POST a response there with result code and MerchantRequestID. Use that to confirm payment.</p>
+
+        <h2>Step 4: Security Considerations – Must Implement</h2>
+        <ul>
+          <li><strong>Validate the callback origin:</strong> Safaricom uses specific IP ranges (documented). Check the source IP before processing.</li>
+          <li><strong>Use HTTPS for all endpoints.</strong></li>
+          <li><strong>Store credentials in .env file</strong> (not in code repository).</li>
+          <li><strong>Log everything</strong> – request/response for debugging and audit.</li>
+          <li><strong>Idempotency:</strong> Your system must handle duplicate callbacks (e.g., network retries). Use a unique transaction ID.</li>
+        </ul>
+
+        <h2>Step 5: Handle the Callback</h2>
+        <p>Safaricom sends a POST request with JSON body. Parse <code>Body.stkCallback.ResultCode</code>. 0 means success. Update your order status accordingly. Example minimal Node.js handler:</p>
+        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>app.post('/mpesa-callback', (req, res) => {
+  const { ResultCode, MerchantRequestID, CheckoutRequestID } = req.body.Body.stkCallback;
+  if (ResultCode === 0) {
+    // Payment confirmed – fulfill order
+    markOrderAsPaid(MerchantRequestID);
+  }
+  res.json({ ResultCode: 0 }); // always respond OK
+});</code></pre>
+
+        <h2>Step 6: Go Live – Production Migration</h2>
+        <p>After testing, request production credentials via the developer portal. You'll need:</p>
+        <ul>
+          <li>Your business shortcode (Paybill or Till Number)</li>
+          <li>Passkey (provided after app approval)</li>
+          <li>Production environment URLs (different from sandbox)</li>
+        </ul>
+        <p>Also ensure your callback URL is publicly accessible and uses a valid SSL certificate (Let's Encrypt is fine).</p>
+
+        <h2>Common Pitfalls & Debugging</h2>
+        <ul>
+          <li><strong>“Invalid Access Token”</strong> – regenerate token; ensure you're passing the correct credentials.</li>
+          <li><strong>“Request cancelled by user”</strong> – normal if user doesn't enter PIN within 60 seconds. Retry.</li>
+          <li><strong>Callback not received</strong> – check your server firewall and SSL setup. Use a tool like ngrok to test locally.</li>
+          <li><strong>Amount limit</strong> – STK Push maximum is KES 150,000 per transaction (for Till). For higher amounts, use C2B simulation.</li>
+        </ul>
+
+        <p>Need help integrating? Kelvinet Technologies has built numerous M-Pesa solutions – from simple checkout to recurring billing. We can handle the entire integration or review your code. <a href="index.html#contact">Contact our dev team</a> for a free consultation.</p>`
+      },
+      {
+        slug: "mikrotik-beginners-guide",
+        title: "MikroTik RouterOS: A Beginner's Setup Guide for Small Offices",
+        category: "Networking",
+        date: "March 20, 2026",
+        author: "John D.",
+        authorImg: "img/team3.png",
+        image: "img/networking.jpeg",
+        content: `<p>MikroTik offers enterprise-grade networking at SME prices. This guide walks through initial setup, VLAN configuration, bandwidth control, and firewall basics. With a MikroTik router (from KES 6,000 for a hAP lite to KES 25,000 for a RB750Gr3), you get features found in devices costing 5x more.</p>
+
+        <div class="highlight-box">
+          <strong>A note:</strong> MikroTik has a steep learning curve. If you're not comfortable with CLI or networking concepts, Kelvinet offers pre-configured units and remote setup support.
+        </div>
+
+        <h2>Initial Access – WinBox or WebFig</h2>
+        <p>Connect your PC to any Ether port. Default IP is 192.168.88.1. Download <strong>WinBox</strong> from MikroTik's website (works on any Windows PC) or use WebFig via browser (https://192.168.88.1). Username: admin, password: blank.</p>
+
+        <h2>Step 1: Set a Strong Password</h2>
+        <p>Go to System → Password. Use a strong password (12+ characters, mix of cases, numbers, symbols). Write it down and store safely.</p>
+
+        <h2>Step 2: Update RouterOS</h2>
+        <p>Outdated firmware is a security risk. Go to System → Packages → Check for Updates. Install the latest stable version and reboot.</p>
+
+        <h2>Step 3: Configure WAN and DHCP Client</h2>
+        <p>If your ISP uses dynamic IP (e.g., Fibre, LTE), set the WAN interface (e.g., ether1) to DHCP Client: <strong>IP → DHCP Client → Add Interface=ether1.</strong> For static IP, add the address manually: <strong>IP → Addresses → Add Address=ISP_IP/24 Interface=ether1.</strong></p>
+        <p>Add a default route: <strong>IP → Routes → Add Gateway=ISP_Gateway.</strong></p>
+
+        <h2>Step 4: Set Up LAN (Internal Network)</h2>
+        <p>Your internal interface (e.g., ether2) gets a static IP: 192.168.88.1/24. Enable DHCP server for LAN devices: <strong>IP → DHCP Server → DHCP Setup</strong> and choose the bridge interface (or ether2). Set address pool (e.g., 192.168.88.100–200).</p>
+
+        <h2>Step 5: Basic Firewall Rules – Essential Protection</h2>
+        <p>The default firewall is empty – you must secure it. Create these rules (order matters):</p>
+        <ul>
+          <li><strong>Allow established/related:</strong> <code>ip firewall filter add chain=input connection-state=established,related action=accept</code></li>
+          <li><strong>Allow ICMP (ping) from LAN:</strong> optional, but helpful for troubleshooting</li>
+          <li><strong>Drop all other input from WAN:</strong> <code>add chain=input in-interface=ether1 action=drop</code></li>
+          <li><strong>FastTrack:</strong> add rule for established/related in forward chain to speed up traffic.</li>
+        </ul>
+        <p>To enable basic protection, you can also use <strong>IP → Firewall → Filter Rules → Add</strong> via WebFig.</p>
+
+        <h2>Step 6: VLAN for Guest Network (Isolation)</h2>
+        <p>Create a VLAN interface: <strong>Interfaces → VLAN → Add</strong> (Name: vlan10, VLAN ID: 10, Interface: bridge). Add IP address 192.168.10.1/24 to this VLAN. Create a new DHCP server for it. Then configure a firewall rule to block guest from accessing LAN (but allow internet).</p>
+        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>ip firewall filter add chain=forward src-address=192.168.10.0/24 dst-address=192.168.88.0/24 action=drop</code></pre>
+
+        <h2>Step 7: Basic Bandwidth Control (Queues)</h2>
+        <p>Prevent one user from hogging the connection. Use Simple Queues: <strong>Queues → Simple Queue → Add</strong>. Set target IP (e.g., 192.168.88.100/32), max-limit (upload=2M, download=8M). For per-IP fairness, use Queue Tree with PCQ (Per Connection Queue).</p>
+
+        <h2>Step 8: Save Config and Backup</h2>
+        <p>Always save after changes: click the “Save” button in WinBox (floppy disk icon). Export config: <strong>File → Backup</strong> (creates .backup file). Also export in readable script: <strong>System → Script → Run</strong> command <code>/export compact file=config</code>.</p>
+
+        <h2>Troubleshooting Common Issues</h2>
+        <ul>
+          <li><strong>No internet after config:</strong> Check WAN IP, default route, DNS (IP → DNS → Allow Remote Requests).</li>
+          <li><strong>Cannot access WinBox from LAN:</strong> Ensure WinBox service is enabled on LAN interface (IP → Services → WinBox allowed from bridge).</li>
+          <li><strong>High CPU load:</strong> Disable unnecessary services (SMB, WebProxy) and enable FastTrack for established connections.</li>
+        </ul>
+
+        <p>Kelvinet Technologies provides MikroTik configuration and remote management – including initial setup, VLANs, firewall hardening, and monitoring. We also sell pre-configured units ready to plug into your network. <a href="index.html#contact">Ask for a quote</a>.</p>`
+      },
+      {
+        slug: "branding-mistakes-smes",
+        title: "7 Branding Mistakes That Are Costing Kenyan SMEs Customers",
+        category: "Marketing",
+        date: "May 5, 2026",
+        author: "David O.",
+        authorImg: "img/team4.png",
+        image: "img/branding.png",
+        content: `<p>A mismatched colour palette, pixelated logos, and inconsistent social media presence are quietly undermining your credibility. Here's how to fix them on any budget. Branding isn't just for big companies – 68% of customers say they trust a business more if they have a professional-looking visual identity.</p>
+
+        <div class="highlight-box">
+          <strong>The hidden cost:</strong> A poor brand can reduce what customers are willing to pay by up to 25%. Fixing these mistakes often costs less than KES 20,000 but can double your perceived value.
+        </div>
+
+        <h2>1. Inconsistent Logo Usage</h2>
+        <p>Using different versions of your logo on your website, Facebook, and WhatsApp business profile confuses customers. Fixes:</p>
+        <ul>
+          <li>Create a simple brand guideline sheet with the exact logo, colours, and clear space.</li>
+          <li>Provide high‑res logo files (PNG + SVG) to anyone who prints or designs for you.</li>
+          <li>Use the same profile picture across all social platforms.</li>
+        </ul>
+
+        <h2>2. No Brand Guidelines or Documentation</h2>
+        <p>Document your primary and secondary colours (hex codes), fonts (e.g., Poppins for headings, Inter for body), and tone of voice (professional, friendly, authoritative?). Share this with any freelance designer or content creator. Even a 1-page PDF works.</p>
+
+        <h2>3. Poor Quality Visuals – Pixelated Logos and Blurry Images</h2>
+        <p>Blurry images or amateur graphics scream “unprofessional”. Solutions on a budget:</p>
+        <ul>
+          <li>Use <strong>Canva</strong> (free tier) with branded templates – create social media posts, flyers, and business cards.</li>
+          <li>Invest KES 5,000–10,000 in a professional logo from a designer (on Fiverr or local). Avoid AI logo mills – they often produce generic, non-unique designs.</li>
+          <li>Take good product photos: use natural light, clean background, and edit with free tools like Photopea or GIMP.</li>
+        </ul>
+
+        <h2>4. Ignoring Local Culture and Audience</h2>
+        <p>Your branding should resonate with Kenyan values – friendliness, community, trust. Use local imagery (e.g., Maasai motifs, Kenyan landscapes) where relevant, but avoid stereotypes. Also translate key messages into Kiswahili if your target audience includes rural or older customers.</p>
+
+        <h2>5. No Social Proof – Missing Testimonials and Case Studies</h2>
+        <p>Customers need to trust you. Display prominently on your website:</p>
+        <ul>
+          <li>5–10 testimonials with full names and photos (with permission)</li>
+          <li>Case studies (one paragraph describing a problem you solved)</li>
+          <li>Logos of past clients (even SMEs – ask for permission)</li>
+        </ul>
+
+        <h2>6. Inconsistent Tone Across Channels</h2>
+        <p>If your website is formal but Instagram is overly casual, people get confused. Define one brand voice and apply it everywhere. For example, Kelvinet's voice: “Expert but approachable, technical but simple”.</p>
+
+        <h2>7. No Clear Call-to-Action (CTA)</h2>
+        <p>Your brand should guide visitors to take action. Every page needs a primary CTA: “Call now”, “Request a quote”, “Download free guide”. Use contrasting colours (e.g., bright orange or green) to make it stand out.</p>
+
+        <h2>Quick Audit Checklist</h2>
+        <ul class="checklist">
+          <li>Is your logo the same everywhere (website, FB, WhatsApp, business cards)?</li>
+          <li>Do you have a colour palette (3 colours max)?</li>
+          <li>Are your images high-res and well-lit?</li>
+          <li>Do you have at least 5 customer reviews on Google?</li>
+          <li>Does your website load quickly and look good on mobile?</li>
+        </ul>
+
+        <p>Kelvinet offers branding packages for SMEs – from logo design and brand guidelines to complete web presence setup. <a href="index.html#contact">Contact us</a> for a free brand audit and recommendations.</p>`
+      },
+      {
+        slug: "windows-productivity-tips",
+        title: "10 Windows 11 Shortcuts That Will Save Your Team 1 Hour Per Day",
+        category: "IT Tips",
+        date: "April 18, 2026",
+        author: "Alice W.",
+        authorImg: "img/team5.webp",
+        image: "img/support.png",
+        content: `<p>Most people use 10% of what Windows can do. These overlooked keyboard shortcuts, virtual desktop tricks, and system settings will transform your team's daily workflow. At an average KES 500/hour cost per employee, saving one hour per day equals KES 10,000 per month per person.</p>
+
+        <div class="highlight-box">
+          <strong>Tip:</strong> Print this guide and put it next to each computer – muscle memory builds after a week.
+        </div>
+
+        <h2>1. Win + Tab – Virtual Desktops (Game Changer)</h2>
+        <p>Stop overcrowding one taskbar. Create separate desktops for email, design, coding, and meetings. Switch between them with <strong>Ctrl + Win + Left/Right</strong>. This reduces context switching and improves focus. Pro tip: Name each desktop (right-click on desktop in Task View).</p>
+
+        <h2>2. Win + V – Clipboard History (Most Underrated)</h2>
+        <p>Enable it once (press Win+V, then click “Turn on”). Now you can copy up to 25 items – text, images, even HTML – and paste any with Ctrl+V. You can also pin frequently used snippets. Syncs across your devices if you use same Microsoft account.</p>
+
+        <h2>3. Win + Shift + S – Snipping Tool (Better than PrintScreen)</h2>
+        <p>Capture specific regions, windows, or full screen. The screenshot is saved to clipboard and also appears as a notification – click it to annotate, highlight, or add arrows. Press Win + Shift + S, then Ctrl+V directly into an email or document.</p>
+
+        <h2>4. Win + H – Dictation (Type with Your Voice)</h2>
+        <p>Great for draft emails, reports, or sending messages. Works in any text field. Press Win+H, start speaking, and Windows 11 converts speech to text with decent accuracy (supports English with Kenyan accent if you speak clearly).</p>
+
+        <h2>5. Win + I – Quick Settings & System Menu</h2>
+        <p>Instead of clicking Start → Settings, go directly. From there, you can type any setting (like “dark mode” or “printer”).</p>
+
+        <h2>6. Win + . (period) – Emoji & Kaomoji Panel</h2>
+        <p>Add emojis, kaomoji (Japanese emoticons), and even GIFs from anywhere. Especially useful for writing social media posts or friendly emails.</p>
+
+        <h2>7. Win + X (or right-click Start) – Power User Menu</h2>
+        <p>Access Device Manager, Disk Management, Event Viewer, Command Prompt (Admin), and many administrative tools in one click.</p>
+
+        <h2>8. Win + Number (1-9) – Launch Taskbar Apps</h2>
+        <p>Win+1 opens the first app pinned to taskbar (leftmost), Win+2 the second, etc. Much faster than clicking with the mouse. Rearrange your taskbar icons to match your most used apps.</p>
+
+        <h2>9. Ctrl + Shift + Esc – Open Task Manager Directly</h2>
+        <p>No need for Ctrl+Alt+Del. Use this to kill unresponsive programs, check CPU/memory usage, or see startup apps (go to Startup tab).</p>
+
+        <h2>10. Win + Shift + Left/Right – Move Windows Between Monitors</h2>
+        <p>If you have dual monitors, move any active window instantly. No more dragging.</p>
+
+        <h2>Bonus: Focus Sessions & Do Not Disturb</h2>
+        <p>Windows 11 includes a “Focus” feature (clock icon on taskbar). Set a timer, and notifications are suppressed until time ends. Pair with Spotify integration for background music.</p>
+
+        <p><strong>Implementation plan for your team:</strong> Choose 3 shortcuts each week to practice. By the end of one month, the whole team will be noticeably faster. Kelvinet can provide on‑site training sessions for your staff – we'll customise based on their daily workflows. <a href="index.html#contact">Contact us to schedule a productivity workshop.</a></p>`
+      }
+    ];
+
+    // Helper to get post by slug
+    function getPostBySlug(slug) {
+      return postsData.find(post => post.slug === slug);
+    }
+
+    // Render the post based on URL param
+    function renderPost() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const slug = urlParams.get('slug');
+      const post = getPostBySlug(slug);
+      const container = document.getElementById('postContainer');
+
+      if (!post) {
+        container.innerHTML = `
+          <div class="error-404">
+            <i class="fas fa-newspaper" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; display: inline-block;"></i>
+            <h2>Article Not Found</h2>
+            <p>Sorry, the article you're looking for doesn't exist or has been moved.</p>
+            <a href="blog.html" class="btn btn-primary" style="margin-top: 1rem;">← Back to Blog</a>
+          </div>
+        `;
+        return;
+      }
+
+      // Build share links
+      const shareUrl = encodeURIComponent(window.location.href);
+      const shareText = encodeURIComponent(post.title);
+      const facebookUrl = `https://facebook.com{shareUrl}`;
+      const whatsappUrl = `https://whatsapp.com.com{shareText}%20${shareUrl}`;
+
+      container.innerHTML = `
+        <div class="post-header">
+          <img src="${post.image}" alt="${post.title}" class="post-featured-img">
+          <div class="post-meta">
+            <span class="post-cat">${post.category}</span>
+            <span class="post-date"><i class="fas fa-calendar-alt"></i> ${post.date}</span>
+            <div class="post-author">
+              <img src="${post.authorImg}" class="author-avatar-sm" style="width:32px;height:32px;">
+              <span>${post.author}</span>
+            </div>
+          </div>
+          <h1>${post.title}</h1>
+        </div>
+        <div class="post-body">
+          ${post.content}
+        </div>
+        <div class="post-footer">
+          <a href="blog.html" class="btn-outline"><i class="fas fa-arrow-left"></i> All Articles</a>
+          <div class="share-links">
+            <a href="${whatsappUrl}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" class="share-wa">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="${facebookUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook" class="share-fb">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" aria-label="Share on Twitter" class="share-tw">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" class="share-li">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:?subject=${shareText}&body=${shareUrl}" aria-label="Share via Email" class="share-em">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    renderPost();
+  </script>
+</body>
+</html>

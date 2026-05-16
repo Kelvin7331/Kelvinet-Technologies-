@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Kelvinet Technologies</title>
+  <meta name="description" content="Explore exciting career opportunities at Kelvinet Technologies. We're hiring IT engineers, developers, network specialists, designers, and more. Grow with us!">
+  <meta property="og:title" content="Careers | Kelvinet Technologies">
+  <meta property="og:description" content="Join a dynamic team delivering innovative IT solutions. Apply today for roles in development, networking, design, and marketing.">
+  <meta property="og:url" content="https://kelvinettech.com/careers.html">
+  <meta property="og:image" content="https://kelvinettech.com/assets/og-image.jpg">
+  <link rel="canonical" href="https://kelvinettech.com/careers.html">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shared-legal.css">
+</head>
+<body>
+
+  <header class="main-header" id="header">
+    <div class="container header-wrapper">
+      <div class="logo">
+        <a href="index.html">
+          <img src="img/logo.jpg" alt="Kelvinet Technologies Logo" class="logo-img">
+          <h1>Kelvinet<span class="logo-suffix"> Technologies</span></h1>
+        </a>
+      </div>
+      <button class="toggle-btn" id="toggleBtn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="index.html#services"><i class="fas fa-cogs"></i> Services</a></li>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="blog.html" title="Blog"><i class="fas fa-blog"></i> Blog</a></li>
+          <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+          <li><a href="careers.html" class="nav-active"><i class="fas fa-briefcase"></i> Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <span class="page-label">We're Hiring</span>
+          <h1>Build the Future of <span class="ph-highlight">Tech with Kelvinet</span></h1>
+          <p>We're looking for bold thinkers, creative problem solvers, and passionate engineers to help us power the next generation of digital solutions across Africa.</p>
+          <div class="page-hero-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Nairobi, Meru &amp; Remote</span>
+            <span><i class="fas fa-briefcase"></i> 6 Open Positions</span>
+            <span><i class="fas fa-heart"></i> Great Culture &amp; Benefits</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="careers-filter">
+      <div class="container">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Roles</button>
+          <button class="filter-btn" data-filter="fulltime">Full-time</button>
+          <button class="filter-btn" data-filter="parttime">Part-time</button>
+          <button class="filter-btn" data-filter="contract">Contract</button>
+          <button class="filter-btn" data-filter="remote">Remote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB LISTINGS -->
+    <section class="job-openings">
+      <div class="container">
+        <div class="section-header-left">
+          <h2>Current Openings</h2>
+          <p>Find the role that matches your skills and passion. All positions include a competitive package and growth opportunities.</p>
+        </div>
+        <div class="job-grid" id="jobGrid">
+
+          <!-- Job 1 -->
+          <div class="job-card" data-type="fulltime" data-location="nairobi">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-headset"></i></div>
+              <div class="job-title-block">
+                <h3>IT Support Engineer</h3>
+                <div class="job-tags">
+                  <span class="job-badge">Full-time</span>
+                  <span class="job-location"><i class="fas fa-map-marker-alt"></i> Nairobi</span>
+                </div>
+              </div>
+            </div>
+            <p>Provide first and second-line technical support, troubleshoot hardware and software, assist with network maintenance, and ensure client systems run at peak performance.</p>
+            <ul class="job-requirements">
+              <li>2+ years IT support experience</li>
+              <li>Windows Server, Linux, and basic networking</li>
+              <li>CompTIA A+ or ITIL certification preferred</li>
+              <li>Excellent communication and problem-solving skills</li>
+            </ul>
+            <button class="apply-btn" data-job="IT Support Engineer"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="job-card" data-type="fulltime" data-location="remote">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-code"></i></div>
+              <div class="job-title-block">
+                <h3>Full-Stack Web Developer</h3>
+                <div class="job-tags">
+                  <span class="job-badge">Full-time</span>
+                  <span class="job-location"><i class="fas fa-wifi"></i> Remote</span>
+                </div>
+              </div>
+            </div>
+            <p>Build modern, high-performance web applications and APIs. Collaborate with design and product teams to deliver pixel-perfect, scalable solutions for our clients.</p>
+            <ul class="job-requirements">
+              <li>3+ years full-stack development experience</li>
+              <li>Proficiency in React, Vue, or Next.js (front-end)</li>
+              <li>Node.js, PHP, or Python (back-end)</li>
+              <li>Database design (MySQL, PostgreSQL, MongoDB)</li>
+            </ul>
+            <button class="apply-btn" data-job="Full-Stack Web Developer"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="job-card" data-type="fulltime" data-location="meru">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-network-wired"></i></div>
+              <div class="job-title-block">
+                <h3>Network Engineer</h3>
+                <div class="job-tags">
+                  <span class="job-badge">Full-time</span>
+                  <span class="job-location"><i class="fas fa-map-marker-alt"></i> Meru</span>
+                </div>
+              </div>
+            </div>
+            <p>Design, deploy, and secure enterprise network infrastructures. Manage client LAN/WAN environments, configure firewalls, and deliver 99.9% uptime for our managed clients.</p>
+            <ul class="job-requirements">
+              <li>CCNA or equivalent certification required</li>
+              <li>Hands-on with Cisco, MikroTik, and Ubiquiti</li>
+              <li>Firewall, VPN, and VLAN configuration</li>
+              <li>Strong troubleshooting and documentation skills</li>
+            </ul>
+            <button class="apply-btn" data-job="Network Engineer"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <!-- Job 4 -->
+          <div class="job-card" data-type="parttime" data-location="remote">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-paint-brush"></i></div>
+              <div class="job-title-block">
+                <h3>Graphic Designer</h3>
+                <div class="job-tags">
+                  <span class="job-badge badge-parttime">Part-time</span>
+                  <span class="job-location"><i class="fas fa-wifi"></i> Remote</span>
+                </div>
+              </div>
+            </div>
+            <p>Create stunning visual assets for client branding projects, social media campaigns, and marketing materials. You'll work closely with our creative director to maintain brand standards.</p>
+            <ul class="job-requirements">
+              <li>Strong portfolio of branding and print work</li>
+              <li>Adobe Illustrator, Photoshop, and InDesign</li>
+              <li>Experience with Figma for UI mockups</li>
+              <li>Motion graphics (After Effects) is a plus</li>
+            </ul>
+            <button class="apply-btn" data-job="Graphic Designer"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <!-- Job 5 -->
+          <div class="job-card" data-type="fulltime" data-location="nairobi">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-bullhorn"></i></div>
+              <div class="job-title-block">
+                <h3>Digital Marketing Specialist</h3>
+                <div class="job-tags">
+                  <span class="job-badge">Full-time</span>
+                  <span class="job-location"><i class="fas fa-map-marker-alt"></i> Nairobi</span>
+                </div>
+              </div>
+            </div>
+            <p>Develop and execute data-driven digital marketing strategies for Kelvinet and our clients. Own SEO, paid campaigns, social media, and email automation from strategy to reporting.</p>
+            <ul class="job-requirements">
+              <li>2+ years in digital marketing or growth roles</li>
+              <li>Google Ads, Meta Ads, and SEO expertise</li>
+              <li>Google Analytics 4 and data interpretation</li>
+              <li>Strong copywriting and content creation skills</li>
+            </ul>
+            <button class="apply-btn" data-job="Digital Marketing Specialist"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <!-- Job 6 -->
+          <div class="job-card" data-type="contract" data-location="remote">
+            <div class="job-card-header">
+              <div class="job-icon"><i class="fas fa-user-shield"></i></div>
+              <div class="job-title-block">
+                <h3>Cybersecurity Consultant</h3>
+                <div class="job-tags">
+                  <span class="job-badge badge-contract">Contract</span>
+                  <span class="job-location"><i class="fas fa-wifi"></i> Remote</span>
+                </div>
+              </div>
+            </div>
+            <p>Conduct security assessments, penetration testing, and vulnerability audits for our clients. Deliver actionable remediation reports and advise on best-practice security architecture.</p>
+            <ul class="job-requirements">
+              <li>CEH, OSCP, or CISSP certification required</li>
+              <li>Experience with Kali Linux, Metasploit, Burp Suite</li>
+              <li>Network and application penetration testing</li>
+              <li>Strong written reporting and client communication</li>
+            </ul>
+            <button class="apply-btn" data-job="Cybersecurity Consultant"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          </div>
+
+          <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <p>No roles match that filter right now. <a href="#" class="filter-reset">View all openings.</a></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PERKS -->
+    <section class="perks-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="page-label">Why Kelvinet</span>
+          <h2 class="section-title">Life at Kelvinet</h2>
+          <p class="section-subtitle">We invest in the people who make our work possible. Here's what you can expect when you join our team.</p>
+        </div>
+        <div class="perks-grid">
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-chart-line"></i></div>
+            <h4>Fast Career Growth</h4>
+            <p>We grow fast and promote from within. Every team member has a clear path to senior roles and leadership.</p>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h4>Learning & Certifications</h4>
+            <p>We fund industry certifications (CCNA, CompTIA, Google, AWS) and sponsor access to learning platforms.</p>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-laptop-house"></i></div>
+            <h4>Flexible & Remote Work</h4>
+            <p>Many roles offer remote or hybrid arrangements. We trust our team to deliver great work from anywhere.</p>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-users"></i></div>
+            <h4>Collaborative Culture</h4>
+            <p>No silos. Our small, tight-knit team shares knowledge freely and celebrates wins together.</p>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-tools"></i></div>
+            <h4>Best-in-Class Tools</h4>
+            <p>We equip you with the latest hardware, software licenses, and enterprise tools to do your best work.</p>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon"><i class="fas fa-globe-africa"></i></div>
+            <h4>Real Impact</h4>
+            <p>Your work directly powers businesses across Africa — you'll see tangible results of what you build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIRING PROCESS -->
+    <section class="hiring-process">
+      <div class="container">
+        <div class="section-header">
+          <span class="page-label">Our Process</span>
+          <h2 class="section-title">How We Hire</h2>
+          <p class="section-subtitle">We keep it straightforward, respectful of your time, and focused on finding the right fit — not just filling a seat.</p>
+        </div>
+        <div class="process-steps">
+          <div class="ps-step">
+            <div class="ps-num">01</div>
+            <h4>Apply Online</h4>
+            <p>Submit your application through our form. We review every submission personally — no automated rejections.</p>
+          </div>
+          <div class="ps-step">
+            <div class="ps-num">02</div>
+            <h4>Intro Call</h4>
+            <p>A 20-minute call with our team to learn about you, answer your questions, and align on expectations.</p>
+          </div>
+          <div class="ps-step">
+            <div class="ps-num">03</div>
+            <h4>Skills Assessment</h4>
+            <p>A short, practical task relevant to the role — designed to showcase how you think, not trick you.</p>
+          </div>
+          <div class="ps-step">
+            <div class="ps-num">04</div>
+            <h4>Offer &amp; Onboarding</h4>
+            <p>If we're a match, we move fast. You'll receive a formal offer within 48 hours and a smooth onboarding plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN APPLICATION BANNER -->
+    <section class="open-application">
+      <div class="container">
+        <div class="oa-inner">
+          <div class="oa-text">
+            <h2>Don't See Your Perfect Role?</h2>
+            <p>We're always looking for exceptional talent. Send us your CV and tell us how you'd contribute — we'll keep you in mind for future openings.</p>
+          </div>
+          <a href="mailto:careers@kelvinettech.co.ke" class="oa-btn"><i class="fas fa-envelope"></i> Send Open Application</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APPLICATION MODAL -->
+  <div id="applyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalJobTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalJobTitle">Apply for Position</h2>
+        <div class="modal-job-tag" id="modalJobTag"><i class="fas fa-briefcase"></i> <span id="modalJobTagText"></span></div>
+        <button class="close-modal" id="closeModalBtn" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="applicationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="appName">Full Name <span>*</span></label>
+              <input type="text" id="appName" name="name" placeholder="e.g. Kelvin Mwichwiri" required>
+              <div class="error-message" id="nameError"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+            </div>
+            <div class="form-group">
+              <label for="appPhone">Phone Number <span>*</span></label>
+              <input type="tel" id="appPhone" name="phone" placeholder="0712 345 678" required>
+              <div class="error-message" id="phoneError"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="appEmail">Email Address <span>*</span></label>
+            <input type="email" id="appEmail" name="email" placeholder="you@example.com" required>
+            <div class="error-message" id="emailError"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+          </div>
+          <div class="form-group">
+            <label for="appCV">CV / Resume Link <span>*</span></label>
+            <input type="url" id="appCV" name="cvLink" placeholder="https://drive.google.com/... or https://linkedin.com/in/...">
+            <div class="note"><i class="fas fa-info-circle"></i> Share a Google Drive, Dropbox, or LinkedIn profile link</div>
+            <div class="error-message" id="cvError"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+          </div>
+          <div class="form-group">
+            <label for="appLetter">Cover Letter</label>
+            <textarea id="appLetter" name="message" placeholder="Tell us about your experience, what excites you about this role, and what you'd bring to Kelvinet..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit-modal" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Submit Application
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i>
+            Application submitted! We'll review it and be in touch within 3–5 business days.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>KELVINET TECHNOLOGIES<sup>&#174;</sup></h3>
+          <p class="slogan">"Deciphering Complexity, Creating Simplicity."</p>
+          <div class="footer-links">
+            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://x.com/" class="twitter" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" class="github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html" target="_blank">Our Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#services">Web Development</a></li>
+            <li><a href="index.html#services">Networking</a></li>
+            <li><a href="index.html#services">IT Support</a></li>
+            <li><a href="index.html#services">CCTV &amp; Security</a></li>
+            <li><a href="index.html#services">Graphic Design</a></li>
+            <li><a href="index.html#services">Marketing</a></li>
+            <li><a href="index.html#services">IT Consultancy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem">Contact</h4>
+          <ul>
+            <li><i class="fas fa-envelope-open-text"></i> <a href="mailto:careers@kelvinettech.co.ke">careers@kelvinettech.co.ke</a></li>
+            <li><i class="fas fa-phone-alt"></i>  <a href="tel:+254748816048">+254 748 816 048</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Kelvinet Technologies. All rights reserved.</p>
+        <p class="small-text">Built by Kelvin ♥️. Powered by Purpose.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const toggleBtn = document.getElementById('toggleBtn');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener('click', e => { e.stopPropagation(); navMenu.classList.toggle('show'); });
+      document.addEventListener('click', e => { if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target)) navMenu.classList.remove('show'); });
+    }
+
+    // Back to top
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btt?.classList.toggle('show', window.scrollY > 300), { passive: true });
+    btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Job filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const jobCards = document.querySelectorAll('.job-card');
+    const noResults = document.getElementById('noResults');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visible = 0;
+        jobCards.forEach(card => {
+          const type = card.dataset.type;
+          const loc = card.dataset.location;
+          const show = filter === 'all' || type === filter || loc === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+
+    // Reset filter link inside no-results
+    document.querySelector('.filter-reset')?.addEventListener('click', e => {
+      e.preventDefault();
+      filterBtns[0].click();
+    });
+
+    // Modal
+    const modal = document.getElementById('applyModal');
+    const modalTitle = document.getElementById('modalJobTitle');
+    const modalTagText = document.getElementById('modalJobTagText');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const form = document.getElementById('applicationForm');
+    const successDiv = document.getElementById('formSuccess');
+
+    function openModal(jobTitle) {
+      modalTitle.textContent = 'Apply for ' + jobTitle;
+      modalTagText.textContent = jobTitle;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      form.setAttribute('data-job', jobTitle);
+      form.reset();
+      clearErrors();
+      successDiv.classList.remove('show');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function clearErrors() {
+      document.querySelectorAll('.error-message').forEach(e => e.classList.remove('show'));
+      document.querySelectorAll('.input-error').forEach(e => e.classList.remove('input-error'));
+    }
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.querySelector('span').textContent = msg;
+      el.classList.add('show');
+    }
+    function markError(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.classList.add('input-error');
+      inp.addEventListener('input', () => inp.classList.remove('input-error'), { once: true });
+    }
+
+    document.querySelectorAll('.apply-btn').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.job));
+    });
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      clearErrors();
+      let valid = true;
+      const name = document.getElementById('appName').value.trim();
+      const email = document.getElementById('appEmail').value.trim();
+      const phone = document.getElementById('appPhone').value.trim();
+      const cv = document.getElementById('appCV').value.trim();
+
+      if (!name || name.length < 2) { showError('nameError', 'Please enter your full name'); markError('appName'); valid = false; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('emailError', 'Enter a valid email address'); markError('appEmail'); valid = false; }
+      if (!phone || !/^(07|01|2547)\d{7,8}$/.test(phone.replace(/\s/g, ''))) { showError('phoneError', 'Enter a valid Kenyan phone number (e.g. 0712345678)'); markError('appPhone'); valid = false; }
+      if (!cv) { showError('cvError', 'Please provide a link to your CV or LinkedIn profile'); markError('appCV'); valid = false; }
+      else if (!/^https?:\/\/.+/.test(cv)) { showError('cvError', 'Enter a valid URL starting with https://'); markError('appCV'); valid = false; }
+
+      if (valid) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        setTimeout(() => {
+          successDiv.classList.add('show');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Application';
+          setTimeout(closeModal, 4000);
+        }, 1200);
+      }
+    });
+  </script>
+</body>
+</html>
